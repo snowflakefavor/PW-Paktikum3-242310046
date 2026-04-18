@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal2</title>
+    <style>
+        table {
+            border-collapse: collapse;
+
+        }
+        td{
+            padding: 2px 25px 2px 4px;
+        }
+        h1 {
+            text-align: center ;
+        }
+    </style>
+</head>
+<body>
+    
+        <table border="1" >
+            <tr style="background-color: grey;">
+                <td style="background-color: white;"></td>
+                <td><b>Eksekutif</b></td>
+                <td><b>Bisnis</b></td>
+                <td><b>Ekonomi</b></td>
+            </tr>
+
+            <tr>
+                <td style="background-color:grey;"><b>Jakarta</b></td>
+                <td>70000</td>
+                <td>40000</td>
+                <td>10000</td>
+            </tr>
+
+            <tr>
+                <td style="background-color: grey;"><b>Solo</b></td>
+                <td>80000</td>
+                <td>50000</td>
+                <td>20000</td>
+            </tr>
+
+            <tr>
+                <td style="background-color: grey;"><b>Surabaya</b></td>
+                <td>90000</td>
+                <td>60000</td>
+                <td>30000</td>
+            </tr>
+        </table>
+        
+        <form onsubmit="tampilkanTiket(event)" style="background-color: bisque;">
+        <h1><b>Travel IBIK Abadi</b></h1>
+            
+            <label for="nama">Nama Pemesan : </label> <br>
+            <input type="text" id="nama" name="nama" required> <br> <br>
+
+            <label for="tujuan">Tujuan : </label> <br>
+            <select name="tujuan" id="tujuan" required>
+
+                <option value="">Tujuan</option>
+                <option value="jakarta">Jakarta</option>
+                <option value="solo">Solo</option>
+                <option value="surabaya">Surabaya</option>
+            </select> <br><br>
+
+            <label for="kelas">Kelas</label> <br>
+            <select name="kelas" id="kelas" required>
+                <option value="">Kelas Tiket</option>
+                <option value="eksekutif">Eksekutif</option>
+                <option value="bisnis">Bisnis</option>
+                <option value="ekonomi">Ekonomi</option>
+            </select> <br> <br>
+
+            <label for="banyak">Banyak Tiket</label>
+            <input type="number" id="banyak" name="banyak">
+            
+            <label for="status">Status Member</label>
+            <select name="status" id="status" name="status" required>
+                <option value="">Status</option>
+                <option value="member">Member</option>
+                <option value="bukan_member">Bukan Member</option>
+            </select>
+
+            <button type="submit">Kirim</button>
+            </form>
+
+            <h1>Travel Bintang Abadi</h1>
+            <p><b>Harga Tiket: </b><span id="out_harga"></span></p>
+            <p><b>Subtotal :</b> <span id="out_subtotal"></span></p>
+            <p><b>Diskon :</b> <span id="out_diskon"></span></p>
+            <p><b>Total Bayar :</b> <span id="out_total_Bayar"></span></p>
+
+            <script>
+                  function tampilkanTiket(event) {
+            event.preventDefault();
+
+            var tujuan = document.getElementById('tujuan').value;
+            var kelas = document.getElementById('kelas').value;
+            var banyakTiket = document.getElementById('banyak').value;
+            var status = document.getElementById('status').value;
+
+            let harga = 0;
+
+            if (tujuan == 'jakarta' && kelas == 'eksekutif') { harga = 70000; }
+            else if (tujuan == 'jakarta' && kelas == 'bisnis') { harga = 40000; }
+            else if (tujuan == 'jakarta' && kelas == 'ekonomi') { harga = 10000; }
+            else if (tujuan == 'solo' && kelas == 'eksekutif') { harga = 80000; }
+            else if (tujuan == 'solo' && kelas == 'bisnis') { harga = 50000; }
+            else if (tujuan == 'solo' && kelas == 'ekonomi') { harga = 20000; }
+            else if (tujuan == 'surabaya' && kelas == 'eksekutif') { harga = 90000; }
+            else if (tujuan == 'surabaya' && kelas == 'bisnis') { harga = 60000; }
+            else if (tujuan == 'surabaya' && kelas == 'ekonomi') { harga = 30000; }
+
+            if (banyakTiket <= 0 || banyakTiket === "") {
+                alert("Masukkan jumlah tiket yang benar");
+                    return;
+             }
+
+            let subtotal = harga * banyakTiket;
+
+            let diskon = 0;
+                if (status === "member") {
+                    diskon = 0.1 * subtotal; 
+             }
+
+            let totalBayar = subtotal - diskon;
+
+            document.getElementById('out_harga').innerHTML = " " + harga.toLocaleString('id-ID');
+            document.getElementById('out_subtotal').innerHTML = " " + subtotal.toLocaleString('id-ID');
+            document.getElementById('out_diskon').innerHTML = " " + diskon.toLocaleString('id-ID');
+            document.getElementById('out_total_Bayar').innerHTML = " " + totalBayar.toLocaleString('id-ID');
+             }
+            </script>
+</body>
+</html>

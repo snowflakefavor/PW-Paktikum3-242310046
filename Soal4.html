@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal4</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
+        .container { max-width: 400px; }
+        .input-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 100px; }
+        #hasil { margin-top: 20px; font-weight: bold; }
+    </style>
+
+</head>
+<body>
+    <h2>Saldo Akhir Tabungan</h2>
+
+    <div class="container">
+        <div class="input-group">
+            <label>Saldo:</label>
+            <input type="number" id="saldo" value="100000">
+        </div>
+        <div class="input-group">
+            <label>Bunga:</label>
+            <input type="number" id="bunga" value="10">
+        </div>
+        <div class="input-group">
+            <label>Waktu:</label>
+            <input type="number" id="waktu" value="3">
+        </div>
+        <button onclick="hitungSaldo()">Hitung</button>
+    </div>
+
+    <div id="hasil"></div>
+
+    <script>
+        function hitungSaldo() {
+
+            let saldo = parseFloat(document.getElementById('saldo').value);
+            let bunga = parseFloat(document.getElementById('bunga').value);
+            let waktu = parseInt(document.getElementById('waktu').value);
+            let display = document.getElementById('hasil');
+            
+            display.innerHTML = "";
+
+            for (let i = 1; i <= waktu; i++) {
+                let nilaiBunga = saldo * (bunga / 100);
+                saldo = saldo + nilaiBunga;
+
+                display.innerHTML += "Saldo Bulan " + i + " = Rp. " + saldo.toLocaleString('id-ID') + "<br>";
+            }
+        }
+    </script>
+</body>
+</html>
